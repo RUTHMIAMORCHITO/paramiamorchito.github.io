@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nuestro primer mes 💗</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Quicksand',sans-serif;background:linear-gradient(160deg,#ffe3ec,#ffd1dc 45%,#f6c1ff);min-height:100vh;color:#5a2a3c;overflow-x:hidden}
+.hearts{position:fixed;inset:0;pointer-events:none;z-index:0}
+.hearts span{position:absolute;bottom:-40px;animation:up linear forwards;opacity:.7}
+@keyframes up{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+section{position:relative;z-index:1;min-height:100vh;display:none;flex-direction:column;align-items:center;justify-content:center;padding:32px 22px;text-align:center}
+section.show{display:flex;animation:fade .8s ease}
+@keyframes fade{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+h1,h2{font-family:'Dancing Script',cursive;color:#c2185b}
+h1{font-size:2.8rem;margin-bottom:10px}
+h2{font-size:2.3rem;margin-bottom:18px}
+p{font-size:1.05rem;line-height:1.6;max-width:440px}
+.env{font-size:6rem;cursor:pointer;animation:beat 1.3s infinite;margin:24px 0;user-select:none}
+@keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+.hint{opacity:.7;font-size:.9rem}
+.card{background:rgba(255,255,255,.75);backdrop-filter:blur(6px);border-radius:24px;padding:28px 24px;box-shadow:0 10px 30px rgba(194,24,91,.15);max-width:460px;width:100%}
+.letter p{text-align:left;margin-bottom:12px}
+.letter .sign{text-align:right;font-family:'Dancing Script',cursive;font-size:1.6rem;color:#c2185b}
+.btn{margin-top:22px;background:#e91e63;color:#fff;border:none;border-radius:999px;padding:14px 30px;font-size:1.05rem;font-family:inherit;font-weight:600;cursor:pointer;box-shadow:0 6px 16px rgba(233,30,99,.35);transition:transform .15s}
+.btn:active{transform:scale(.95)}
+.timer{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0;width:100%;max-width:440px}
+.timer div{background:#fff;border-radius:16px;padding:14px 4px;box-shadow:0 4px 12px rgba(194,24,91,.12)}
+.timer b{display:block;font-size:1.8rem;color:#c2185b}
+.timer small{font-size:.75rem;text-transform:uppercase;letter-spacing:.05em}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;max-width:460px;margin-top:8px}
+.flip{perspective:800px;height:130px;cursor:pointer}
+.flip .in{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;border-radius:18px;display:flex;align-items:center;justify-content:center;padding:12px;backface-visibility:hidden;font-size:.92rem;line-height:1.35}
+.flip .f{background:#e91e63;color:#fff;font-size:2.2rem}
+.flip .b{background:#fff;transform:rotateY(180deg);box-shadow:0 4px 12px rgba(194,24,91,.15)}
+.vales{display:flex;flex-direction:column;gap:12px;width:100%;max-width:440px}
+.vale{background:#fff;border:2px dashed #e91e63;border-radius:16px;padding:16px;text-align:left;display:flex;gap:14px;align-items:center}
+.vale span{font-size:1.8rem}
+.vale small{display:block;opacity:.6;font-size:.75rem;text-transform:uppercase;letter-spacing:.06em}
+.q{position:relative;width:100%;max-width:440px;height:160px;margin-top:10px}
+#si{position:absolute;left:18%;top:40px}
+#no{position:absolute;right:18%;top:40px;background:#fff;color:#c2185b;transition:left .25s,top .25s}
+.final{display:none}
+</style>
+</head>
+<body>
+<div class="hearts" id="hearts"></div>
+
+<section id="s1" class="show">
+  <h1>Tengo algo para ti</h1>
+  <p>Hoy es un día especial…</p>
+  <div class="env" onclick="go(2)">💌</div>
+  <p class="hint">toca el sobre</p>
+</section>
+
+<section id="s2">
+  <div class="card letter">
+    <h2>Feliz primer mes, mi amor</h2>
+    <p>Hace un mes te hice una página para preguntarte si querías ser mi novia… y dijiste que sí. Desde entonces, cada día ha sido un poquito mejor.</p>
+    <p>Sé que los kilómetros a veces pesan, que hay noches en las que solo quiero abrazarte y no puedo. Pero ninguna distancia ha conseguido que te sienta lejos de verdad.</p>
+    <p>Gracias por cada mensaje, cada llamada, cada buenas noches. Este es solo el primero de muchísimos meses.</p>
+    <p class="sign">Te quiero 💗</p>
+  </div>
+  <button class="btn" onclick="go(3)">Seguir →</button>
+</section>
+
+<section id="s3">
+  <h2>Llevamos juntos…</h2>
+  <div class="timer">
+    <div><b id="d">0</b><small>días</small></div>
+    <div><b id="h">0</b><small>horas</small></div>
+    <div><b id="m">0</b><small>min</small></div>
+    <div><b id="sec">0</b><small>seg</small></div>
+  </div>
+  <p>…y cada segundo ha valido la pena, aunque nos separen kilómetros.</p>
+  <button class="btn" onclick="go(4)">Seguir →</button>
+</section>
+
+<section id="s4">
+  <h2>Cosas que la distancia no puede quitarnos</h2>
+  <p class="hint" style="margin-bottom:10px">toca cada corazón</p>
+  <div class="grid">
+    <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f">💗</div><div class="b">Lo bonito que es escuchar tu voz al final del día</div></div></div>
+    <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f">💗</div><div class="b">Cómo me haces reír aunque estés lejísimos</div></div></div>
+    <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f">💗</div><div class="b">Que eres lo primero en lo que pienso al despertar</div></div></div>
+    <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f">💗</div><div class="b">Las ganas que tengo de que nos volvamos a ver</div></div></div>
+    <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f">💗</div><div class="b">Lo segura que se siente esta relación</div></div></div>
+    <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f">💗</div><div class="b">Que contigo hasta una videollamada es mi plan favorito</div></div></div>
+  </div>
+  <button class="btn" onclick="go(5)">Seguir →</button>
+</section>
+
+<section id="s5">
+  <h2>Tu regalo (canjeable en persona)</h2>
+  <div class="vales">
+    <div class="vale"><span>🤗</span><div><small>Vale por</small>Un abrazo que dure todo lo que no nos hemos podido abrazar</div></div>
+    <div class="vale"><span>💋</span><div><small>Vale por</small>Besos ilimitados, sin fecha de caducidad</div></div>
+    <div class="vale"><span>🍿</span><div><small>Vale por</small>Una cita en la que tú eliges todo</div></div>
+  </div>
+  <button class="btn" onclick="go(6)">Una última cosa…</button>
+</section>
+
+<section id="s6">
+  <div id="ask">
+    <h2>Hace un mes te pregunté algo…</h2>
+    <p>Ahora te pregunto otra cosa: ¿quieres seguir siendo mi novia muchos meses más?</p>
+    <div class="q" id="q">
+      <button class="btn" id="si" onclick="yes()">Sí 💗</button>
+      <button class="btn" id="no">No</button>
+    </div>
+  </div>
+  <div class="final" id="final">
+    <h1>¡Sabía que dirías que sí! 🥰</h1>
+    <p>Feliz primer mes, mi amor. Que la distancia sea solo temporal y lo nuestro para siempre.</p>
+  </div>
+</section>
+
+<script>
+function go(n){
+  document.querySelectorAll('section').forEach(s=>s.classList.remove('show'));
+  document.getElementById('s'+n).classList.add('show');
+  window.scrollTo(0,0);
+  burst(8);
+}
+
+// ⚠️ FECHA DEL CONTADOR: 23 de octubre de 2026 a las 22:52 (hora peninsular española, ya en horario de invierno)
+const start=new Date('2026-10-23T22:52:00+01:00');
+
+function tick(){
+  let t=Math.max(0,Date.now()-start)/1000;
+  document.getElementById('d').textContent=Math.floor(t/86400);
+  document.getElementById('h').textContent=Math.floor(t%86400/3600);
+  document.getElementById('m').textContent=Math.floor(t%3600/60);
+  document.getElementById('sec').textContent=Math.floor(t%60);
+}
+tick();
+setInterval(tick,1000);
+
+const H=document.getElementById('hearts');
+const icons=['💗','💕','💖','❤️','💞'];
+function heart(){
+  const s=document.createElement('span');
+  s.textContent=icons[Math.random()*icons.length|0];
+  s.style.left=Math.random()*100+'vw';
+  s.style.fontSize=(14+Math.random()*22)+'px';
+  s.style.animationDuration=(5+Math.random()*5)+'s';
+  H.appendChild(s);
+  setTimeout(()=>s.remove(),10000);
+}
+setInterval(heart,700);
+function burst(n){for(let i=0;i<n;i++)setTimeout(heart,i*60)}
+
+const no=document.getElementById('no'),q=document.getElementById('q');
+function run(e){
+  if(e)e.preventDefault();
+  const w=q.clientWidth-no.offsetWidth, h=q.clientHeight-no.offsetHeight;
+  no.style.right='auto';
+  no.style.left=Math.random()*w+'px';
+  no.style.top=Math.random()*h+'px';
+}
+no.addEventListener('mouseenter',run);
+no.addEventListener('touchstart',run,{passive:false});
+no.addEventListener('click',run);
+
+function yes(){
+  document.getElementById('ask').style.display='none';
+  document.getElementById('final').style.display='block';
+  burst(60);
+}
+</script>
+
+<!-- 👇 ESTE ES EL BOTÓN PARA VOLVER A ANIVERSARIOS 👇 -->
+<div style="position:fixed;bottom:15px;left:15px;z-index:5;">
+    <a href="aniversarios.html" style="display:inline-block;padding:10px 16px;border-radius:50px;background:rgba(255,255,255,.85);color:#d63384;text-decoration:none;font-size:13px;font-weight:600;box-shadow:0 4px 15px #b8327220;font-family:'Quicksand',sans-serif;">
+        ← Aniversarios
+    </a>
+</div>
+
+</body>
+</html>
