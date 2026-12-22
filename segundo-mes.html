@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -5,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nuestro segundo mes 💗</title>
 <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'Quicksand',sans-serif;background:linear-gradient(160deg,#ffe3ec,#ffd1dc 45%,#f6c1ff);min-height:100vh;color:#5a2a3c;overflow-x:hidden}
@@ -30,154 +32,176 @@ p{font-size:1.05rem;line-height:1.65;max-width:460px}
 .timer div{background:#fff;border-radius:16px;padding:14px 4px;box-shadow:0 4px 12px rgba(194,24,91,.12)}
 .timer b{display:block;font-size:1.8rem;color:#c2185b}
 .timer small{font-size:.75rem;text-transform:uppercase;letter-spacing:.05em}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;max-width:460px;margin-top:8px}
-.flip{perspective:800px;height:145px;cursor:pointer}
-.flip .in{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}
-.flip.on .in{transform:rotateY(180deg)}
-.flip .f,.flip .b{position:absolute;inset:0;border-radius:18px;display:flex;align-items:center;justify-content:center;padding:12px;backface-visibility:hidden;font-size:.92rem;line-height:1.4}
-.flip .f{background:#e91e63;color:#fff;font-size:2.2rem}
-.flip .b{background:#fff;transform:rotateY(180deg);box-shadow:0 4px 12px rgba(194,24,91,.15)}
-.vales{display:flex;flex-direction:column;gap:12px;width:100%;max-width:440px}
-.vale{background:#fff;border:2px dashed #e91e63;border-radius:16px;padding:16px;text-align:left;display:flex;gap:14px;align-items:center}
-.vale span{font-size:1.8rem}
-.vale small{display:block;opacity:.6;font-size:.75rem;text-transform:uppercase;letter-spacing:.06em}
 .final{display:none}
-@media(max-width:380px){.grid{gap:8px}.flip{height:155px}.flip .f,.flip .b{font-size:.82rem}.flip .f{font-size:2rem}.timer{gap:6px}.timer div{padding:12px 2px}.timer b{font-size:1.5rem}}
+@media(max-width:380px){
+.timer{gap:6px}
+.timer div{padding:12px 2px}
+.timer b{font-size:1.5rem}
+}
 </style>
 </head>
+
 <body>
+
 <div class="hearts" id="hearts"></div>
 
+<!-- PRIMERA PANTALLA -->
 <section id="s1" class="show">
   <h1>Otra cosita para ti, mi niña</h1>
-  <p>¿A que no sabes qué día es hoy? ajajaj…</p>
+  <p>toca el sobre amorchito</p>
   <div class="env" onclick="go(2)">💌</div>
-  <p class="hint">toca el sobre, amorchito</p>
 </section>
 
+<!-- CARTA -->
 <section id="s2">
   <div class="card letter">
     <h2>Feliz segundo mes, mi amor 💗</h2>
+
     <p>Bueno mi niña, pues ya llevamos dos mesecitos juntos y yo sigo sin saber cómo he tenido tanta suerte de encontrar a alguien como tú. Parece que fue ayer cuando empezamos a hablar y mira ahora, que ya tengo una novia que me tiene completamente enamorado y que no me la quito de la cabeza ni un segundo ajajaj.</p>
+
     <p>No sé cómo explicarte lo feliz que me haces. Me encanta cuando hablamos de cualquier tontería, cuando nos ponemos a jugar, cuando me cuentas tus cosas y cuando te da por hablar muchísimo. Que sí, que a veces me quedo embobado leyéndote, pero es que me encanta escucharte y saber de ti. No pienses nunca que eres pesada porque podría pasarme horas y horas contigo y seguiría queriendo más.</p>
+
     <p>Y aunque tengamos esos kilómetros por medio y no pueda darte un abrazo cada vez que me apetece, quiero que sepas que para mí estás cerquita todos los días. Ojalá pudiera aparecer ahí de repente, darte un montón de besos y quedarme contigo sin tener que mirar el reloj para ver cuándo toca despedirse. Pero bueno, ya llegará el día en el que podamos hacer todo eso.</p>
+
     <p>Me encanta que seas tú, con tus cosas buenas, tus bromas, tus momentos de ser súper empalagosa y cuando te pones tontita ajajaj. Te quiero mucho mi niña, y es que me encantas tal y como eres.</p>
+
     <p>Y que sepas que esto no es solo por cumplir dos meses y hacerte una página bonita. Te lo digo porque de verdad lo siento: tengo muchísimas ganas de seguir viviendo cosas contigo, de conocerte cada vez más, de vernos, de abrazarte, de reírnos juntos y de poder decir dentro de mucho tiempo en nuestra boda que todo empezó desde adolescentes.</p>
+
     <p>Te amo muchísimo, mi amorchito. Gracias por hacerme tan feliz y por ser tú. Y prepárate, que todavía nos quedan muchísimos mesaniversarios y aniversarios.</p>
+
     <p class="sign">Tu niño que te quiere muchísimo 💗</p>
   </div>
-  <button class="btn" onclick="go(3)">Seguir, mi niña →</button>
+
+  <button class="btn" onclick="go(3)">Seguir →</button>
 </section>
 
+<!-- CONTADOR -->
 <section id="s3">
   <h2>Y seguimos sumando momentos…</h2>
   <p>Desde aquel día en el que empezó lo nuestro hasta ahora. Y yo quiero que este contador siga subiendo muchísimo tiempo.</p>
+
   <div class="timer">
     <div><b id="d">0</b><small>días</small></div>
     <div><b id="h">0</b><small>horas</small></div>
     <div><b id="m">0</b><small>min</small></div>
     <div><b id="sec">0</b><small>seg</small></div>
   </div>
+
   <p>💞</p>
-  <button class="btn" onclick="go(4)">Seguir →</button>
+  <button class="btn" onclick="go(6)">Seguir →</button>
 </section>
 
-<section id="s4">
-  <h2>Pequeñas cosas tuyas que me tienen enamorado</h2>
-  <p class="hint" style="margin-bottom:10px">venga, destapa los corazoncitos 💗</p>
-  <div class="grid">
-    <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f">💗</div><div class="b">Cuando te pones mimosa y no quieres separarte de mí ni un ratito.</div></div></div>
-    <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f">💕</div><div class="b">Cuando me cuentas mil cosas y yo quiero saber hasta el último detalle.</div></div></div>
-    <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f">🥰</div><div class="b">Tu forma de hacer que un día normal se convierta en uno buenísimo.</div></div></div>
-    <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f">💞</div><div class="b">Cuando jugamos juntos y hasta perder contigo me hace gracia.</div></div></div>
-    <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f">😘</div><div class="b">Tu voz, tus mensajes y esa sensación de estar contigo aunque haya distancia.</div></div></div>
-    <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f">❤️</div><div class="b">Que seas tú. Así de simple, así de bonito.</div></div></div>
-  </div>
-  <button class="btn" onclick="go(5)">Hay una cosita más →</button>
-</section>
-
-<section id="s5">
-  <h2>Vales para mi niña 💌</h2>
-  <p style="margin-bottom:18px">Estos no caducan nunca y se pueden canjear cuando nos veamos.</p>
-  <div class="vales">
-    <div class="vale"><span>🤗</span><div><small>Vale por</small>Un abrazo larguísimo, de esos que compensan todos los que nos debemos.</div></div>
-    <div class="vale"><span>💋</span><div><small>Vale por</small>Todos los besitos que te dé la gana, y alguno más de regalo.</div></div>
-    <div class="vale"><span>🎮</span><div><small>Vale por</small>Una tarde de juegos contigo, aunque seas malísima… es broma ajajaj.</div></div>
-    <div class="vale"><span>🌷</span><div><small>Vale por</small>Una cita en la que no tengas que preocuparte de nada y yo te mime muchísimo.</div></div>
-  </div>
-  <button class="btn" onclick="go(6)">La última cosita…</button>
-</section>
-
+<!-- PREGUNTA FINAL -->
 <section id="s6">
+
   <div id="ask">
     <h2>Y ahora una pregunta importante…</h2>
     <p>Después de estos dos meses, ¿me dejas seguir siendo tu niño y hacerte feliz durante muchísimos más?</p>
+
     <div style="display:flex;gap:14px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:12px">
       <button class="btn" onclick="yes()">Clarooo 💗</button>
       <button class="btn" id="no" style="background:white;color:#c2185b">No 🙄</button>
     </div>
   </div>
+
   <div class="final" id="final">
     <h1>Sabía que sí, mi amorchito 🥰</h1>
-    <p>Feliz segundo mes, mi niña. Te amo muchísimo y quiero que este sea solo uno de los muchísimos meses que nos quedan. Que vengan todos, pero que sean contigo. 💗</p>
-    <p style="margin-top:18px;font-family:'Dancing Script',cursive;font-size:1.8rem;color:#c2185b">Tú y yo, repe para siempre. ♡</p>
+    <p>Feliz segundo mes, mi niña. Te amo muchísimo 💗</p>
+    <p style="margin-top:18px;font-family:'Dancing Script',cursive;font-size:1.8rem;color:#c2185b">Tú y yo para siempre. ♡</p>
   </div>
+
 </section>
 
+<!-- VOLVER A ANIVERSARIOS -->
 <div style="position:fixed;bottom:15px;left:15px;z-index:5;">
   <a href="aniversarios.html" style="display:inline-block;padding:10px 16px;border-radius:50px;background:rgba(255,255,255,.85);color:#d63384;text-decoration:none;font-size:13px;font-weight:600;box-shadow:0 4px 15px #b8327220;font-family:'Quicksand',sans-serif;">← Aniversarios</a>
 </div>
 
 <script>
+
+// CAMBIAR PANTALLAS
 function go(n){
   document.querySelectorAll('section').forEach(s=>s.classList.remove('show'));
-  document.getElementById('s'+n).classList.add('show');
+  const next=document.getElementById('s'+n);
+
+  if(!next)return;
+
+  next.classList.add('show');
   window.scrollTo(0,0);
   burst(8);
 }
 
-// Misma fecha de inicio que el contador del primer mes.
+// CONTADOR
 const start=new Date('2026-10-23T22:52:00+01:00');
+
 function tick(){
   let t=Math.max(0,Date.now()-start)/1000;
+
   document.getElementById('d').textContent=Math.floor(t/86400);
   document.getElementById('h').textContent=Math.floor(t%86400/3600);
   document.getElementById('m').textContent=Math.floor(t%3600/60);
   document.getElementById('sec').textContent=Math.floor(t%60);
 }
-tick();setInterval(tick,1000);
 
+tick();
+setInterval(tick,1000);
+
+// CORAZONES FLOTANTES
 const H=document.getElementById('hearts');
 const icons=['💗','💕','💖','❤️','💞','🌸'];
+
 function heart(){
   const s=document.createElement('span');
+
   s.textContent=icons[Math.random()*icons.length|0];
   s.style.left=Math.random()*100+'vw';
   s.style.fontSize=(14+Math.random()*22)+'px';
   s.style.animationDuration=(5+Math.random()*5)+'s';
+
   H.appendChild(s);
+
   setTimeout(()=>s.remove(),10000);
 }
-setInterval(heart,700);
-function burst(n){for(let i=0;i<n;i++)setTimeout(heart,i*60)}
 
+setInterval(heart,700);
+
+function burst(n){
+  for(let i=0;i<n;i++){
+    setTimeout(heart,i*60);
+  }
+}
+
+// BOTÓN NO QUE ESCAPA
 const no=document.getElementById('no');
+
 function run(){
   const margin=18;
+
   const maxX=Math.max(margin,window.innerWidth-no.offsetWidth-margin);
   const maxY=Math.max(margin,window.innerHeight-no.offsetHeight-margin);
+
   no.style.position='fixed';
   no.style.left=(margin+Math.random()*(maxX-margin))+'px';
   no.style.top=(margin+Math.random()*(maxY-margin))+'px';
 }
+
 no.addEventListener('mouseenter',run);
-no.addEventListener('touchstart',e=>{e.preventDefault();run()},{passive:false});
+
+no.addEventListener('touchstart',e=>{
+  e.preventDefault();
+  run();
+},{passive:false});
+
 no.addEventListener('click',run);
+
+// RESPUESTA SÍ
 function yes(){
   document.getElementById('ask').style.display='none';
   document.getElementById('final').style.display='block';
   burst(60);
 }
+
 </script>
+
 </body>
 </html>
